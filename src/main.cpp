@@ -9,6 +9,7 @@
 
 int main()
 {
+  constexpr int num_threads = 12;
   int width = 4000;
   int height = 4000;
   int max_iterations = 500;
@@ -20,14 +21,24 @@ int main()
   double y_min = -1.5;
   double y_max = 1.5;
 
-  auto start = std::chrono::high_resolution_clock::now();
-  // first half
-  generate_mandelbrot_set(width, height, max_iterations, x_min, x_max, y_min, y_max, 0, height / 2, results);
-  // second half
-  generate_mandelbrot_set(width, height, max_iterations, x_min, x_max, y_min, y_max, height / 2, height, results);
-  auto end = std::chrono::high_resolution_clock::now();
+  omp_set_num_threads(num_threads);
 
-  std::chrono::duration<double> elapsed = end - start;
+  constexpr int benchmark_runs = 5;
+  std::chrono::duration<double> total_elapsed{0};
+
+  for (int run = 0; run < benchmark_runs; ++run)
+  {
+    auto start = std::chrono::steady_clock::now();
+    generate_mandelbrot_set(width, height, max_iterations, x_min, x_max, y_min, y_max, 0, height / 2, results);
+    generate_mandelbrot_set(width, height, max_iterations, x_min, x_max, y_min, y_max, height / 2, height, results);
+    // generate_mandelbrot_set(width, height, max_iterations, x_min, x_max, y_min, y_max, 0, height, results);
+    auto end = std::chrono::steady_clock::now();
+
+    total_elapsed += end - start;
+  }
+
+  std::cout << "Average generation time over " << benchmark_runs << " runs: "
+            << total_elapsed.count() / benchmark_runs << " seconds\n for " << num_threads << " threads." << std::endl;
 
   std::ofstream file("mandelbrot.bin", std::ios::binary);
 

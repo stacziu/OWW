@@ -48,6 +48,11 @@ int calculate_pixel(
 {
   double real = 0.0;
   double imag = 0.0;
+  // zwracanie max_iterations dla punktów w głównym sercu lub okresie 2 bańki
+  if (is_main_cardioid_or_period2_bulb(c_real, c_imag))
+  {
+    return max_iterations;
+  }
 
   for (int i = 0; i < max_iterations; ++i)
   {
@@ -59,6 +64,19 @@ int calculate_pixel(
   }
   return max_iterations;
 }
+
+bool is_main_cardioid_or_period2_bulb(
+    double c_real,
+    double c_imag)
+{
+  double x = c_real - 0.25;
+  double q = x * x + c_imag * c_imag;
+
+  bool test_cardioid = q * (q + x) <= 0.25 * c_imag * c_imag;
+  bool test_period2_bulb = (c_real + 1) * (c_real + 1) + c_imag * c_imag <= 0.0625;
+
+  return test_cardioid || test_period2_bulb;
+};
 
 void generate_mandelbrot_set(
     int width,

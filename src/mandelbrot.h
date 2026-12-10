@@ -29,6 +29,10 @@ int calculate_pixel(
     double c_real,
     double c_imag);
 
+bool is_main_cardioid_or_period2_bulb(
+    double c_real,
+    double c_imag);
+
 void generate_mandelbrot_set(
     int width,
     int height,
