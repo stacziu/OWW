@@ -41,6 +41,14 @@ void generate_mandelbrot_set(
     double x_max,
     double y_min,
     double y_max,
-    int start_row,
-    int end_row,
+    std::vector<int> &results);
+
+void generate_mandelbrot_set_no_symmetry(
+    int width,
+    int height,
+    int max_iterations,
+    double x_min,
+    double x_max,
+    double y_min,
+    double y_max,
     std::vector<int> &results);

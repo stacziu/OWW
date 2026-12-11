@@ -1,5 +1,6 @@
 #include "mandelbrot.h"
 #include <omp.h>
+#include <immintrin.h>
 
 double pixel_to_x(
     int pixel_x,
@@ -8,7 +9,7 @@ double pixel_to_x(
     double x_max)
 {
   double range = x_max - x_min;
-  return x_min + (static_cast<double>(pixel_x) / width) * (range);
+  return x_min + (static_cast<double>(pixel_x) + 0.5) / width * (range); // zamiast początku piksela to jego środek
 }
 
 double pixel_to_y(
@@ -17,8 +18,14 @@ double pixel_to_y(
     double y_min,
     double y_max)
 {
-  double range = y_max - y_min;
-  return y_min + (static_cast<double>(pixel_y) / height) * (range);
+  double center = (y_min + y_max) / 2.0;
+  double half_range = (y_max - y_min) / 2.0;
+
+  double distance_from_center =
+      (height / 2.0 - (pixel_y + 0.5)) *
+      (2.0 * half_range / height);
+
+  return center - distance_from_center;
 }
 
 void iterate(
@@ -76,7 +83,7 @@ bool is_main_cardioid_or_period2_bulb(
   bool test_period2_bulb = (c_real + 1) * (c_real + 1) + c_imag * c_imag <= 0.0625;
 
   return test_cardioid || test_period2_bulb;
-};
+}
 
 void generate_mandelbrot_set(
     int width,
@@ -86,12 +93,10 @@ void generate_mandelbrot_set(
     double x_max,
     double y_min,
     double y_max,
-    int start_row,
-    int end_row,
     std::vector<int> &results)
 {
 #pragma omp parallel for schedule(dynamic)
-  for (int pixel_y = start_row; pixel_y < end_row; ++pixel_y)
+  for (int pixel_y = 0; pixel_y < height / 2; ++pixel_y)
   {
     for (int pixel_x = 0; pixel_x < width; ++pixel_x)
     {
@@ -100,6 +105,23 @@ void generate_mandelbrot_set(
 
       int pixel_value = calculate_pixel(max_iterations, c_real, c_imag);
       results[pixel_y * width + pixel_x] = pixel_value;
+
+      int mirrored_pixel_y = height - pixel_y - 1;
+      results[mirrored_pixel_y * width + pixel_x] = pixel_value;
+    }
+  }
+  // Przy nieparzystej wysokości obliczamy środkowy wiersz osobno.
+  if (height % 2 != 0)
+  {
+    int pixel_y = height / 2;
+
+#pragma omp parallel for schedule(dynamic)
+    for (int pixel_x = 0; pixel_x < width; ++pixel_x)
+    {
+      double c_real = pixel_to_x(pixel_x, width, x_min, x_max);
+      double c_imag = pixel_to_y(pixel_y, height, y_min, y_max);
+
+      results[pixel_y * width + pixel_x] = calculate_pixel(max_iterations, c_real, c_imag);
     }
   }
 }

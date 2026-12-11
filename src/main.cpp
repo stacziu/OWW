@@ -1,51 +1,53 @@
+
+#include "mandelbrot.h"
 #include <iostream>
 #include <vector>
 #include <chrono>
-#include <fstream>
-
 #include <omp.h>
-
-#include "mandelbrot.h"
 
 int main()
 {
-  constexpr int num_threads = 12;
-  int width = 4000;
-  int height = 4000;
-  int max_iterations = 500;
+  const int width = 4000;
+  const int height = 4000;
+  const int max_iterations = 500;
+  const int repetitions = 5;
+
+  const double x_min = -2.0;
+  const double x_max = 1.0;
+  const double y_min = -1.5;
+  const double y_max = 1.5;
+
+  omp_set_num_threads(12);
 
   std::vector<int> results(width * height);
 
-  double x_min = -2.0;
-  double x_max = 1.0;
-  double y_min = -1.5;
-  double y_max = 1.5;
+  double total_symmetry = 0.0;
 
-  omp_set_num_threads(num_threads);
-
-  constexpr int benchmark_runs = 5;
-  std::chrono::duration<double> total_elapsed{0};
-
-  for (int run = 0; run < benchmark_runs; ++run)
+  for (int i = 0; i < repetitions; ++i)
   {
     auto start = std::chrono::steady_clock::now();
-    generate_mandelbrot_set(width, height, max_iterations, x_min, x_max, y_min, y_max, 0, height / 2, results);
-    generate_mandelbrot_set(width, height, max_iterations, x_min, x_max, y_min, y_max, height / 2, height, results);
-    // generate_mandelbrot_set(width, height, max_iterations, x_min, x_max, y_min, y_max, 0, height, results);
+
+    generate_mandelbrot_set(
+        width, height, max_iterations,
+        x_min, x_max, y_min, y_max,
+        results);
+
     auto end = std::chrono::steady_clock::now();
 
-    total_elapsed += end - start;
+    double elapsed =
+        std::chrono::duration<double>(end - start).count();
+
+    total += elapsed;
+
+    std::cout << "Z symetria, proba " << i + 1
+              << ": " << elapsed << " s\n";
   }
 
-  std::cout << "Average generation time over " << benchmark_runs << " runs: "
-            << total_elapsed.count() / benchmark_runs << " seconds\n for " << num_threads << " threads." << std::endl;
+  double average = total / repetitions;
 
-  std::ofstream file("mandelbrot.bin", std::ios::binary);
+  std::cout << "\n--- PODSUMOWANIE ---\n";
 
-  file.write(
-      reinterpret_cast<const char *>(results.data()),
-      results.size() * sizeof(int));
-
-  file.close();
+  std::cout << "Srednia z symetria: "
+            << average << " s\n";
   return 0;
 }
