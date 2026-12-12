@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <immintrin.h>
 
 double pixel_to_x(
     int pixel_x,
@@ -29,11 +30,17 @@ int calculate_pixel(
     double c_real,
     double c_imag);
 
+void calculate_pixels(
+    int max_iterations,
+    const __m256d &cr,
+    const __m256d &ci,
+    int *results);
+
 bool is_main_cardioid_or_period2_bulb(
     double c_real,
     double c_imag);
 
-void generate_mandelbrot_set(
+void generate_mandelbrot_rows(
     int width,
     int height,
     int max_iterations,
@@ -41,14 +48,6 @@ void generate_mandelbrot_set(
     double x_max,
     double y_min,
     double y_max,
-    std::vector<int> &results);
-
-void generate_mandelbrot_set_no_symmetry(
-    int width,
-    int height,
-    int max_iterations,
-    double x_min,
-    double x_max,
-    double y_min,
-    double y_max,
+    int start_row,
+    int end_row,
     std::vector<int> &results);

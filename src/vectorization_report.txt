@@ -1,0 +1,277 @@
+main.cpp:26:21: missed: couldn't vectorize loop
+main.cpp:28:48: missed: statement clobbers memory: start = std::chrono::_V2::steady_clock::now ();
+main.cpp:8:5: note: vectorized 0 loops in function.
+main.cpp:8:5: missed: splitting region at control altering definition _19 = std::basic_ostream<char>::operator<< (&cout, _1);
+main.cpp:20:22: missed: statement clobbers memory: omp_set_num_threads (12);
+C:/mingw64/include/c++/14.2.0/bits/new_allocator.h:151:48: missed: statement clobbers memory: _64 = operator new (64000000);
+C:/mingw64/include/c++/14.2.0/bits/stl_algobase.h:952:11: missed: statement clobbers memory: __builtin_memset (__first_65, 0, 63999996);
+main.cpp:28:48: missed: statement clobbers memory: start = std::chrono::_V2::steady_clock::now ();
+main.cpp:30:28: missed: not vectorized: statement can throw an exception: generate_mandelbrot_set (4000, 4000, 500, -2.0e+0, 1.0e+0, -1.5e+0, 1.5e+0, &results);
+main.cpp:35:46: missed: statement clobbers memory: end = std::chrono::_V2::steady_clock::now ();
+C:/mingw64/include/c++/14.2.0/ostream:673:18: missed: not vectorized: statement can throw an exception: std::__ostream_insert<char, std::char_traits<char> > (&cout, "Z symetria, proba ", 18);
+main.cpp:42:18: missed: not vectorized: statement can throw an exception: _19 = std::basic_ostream<char>::operator<< (&cout, _1);
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: ***** Analysis succeeded with vector mode V4DI
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: SLPing BB part
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: Costing subgraph: 
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: node 000001f7f914fad8 (max_nunits=2, refcnt=1) vector(2) long long unsigned int
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: op template: MEM[(struct _Vector_impl_data *)&results]._M_start = 0B;
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&results]._M_start = 0B;
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&results]._M_finish = 0B;
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: 	children 000001f7f914fb58
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: node (constant) 000001f7f914fb58 (max_nunits=1, refcnt=1) vector(2) long long unsigned int
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: 	{ 0B, 0B }
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: Cost model analysis: 
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: Cost model analysis for part in loop 0:
+  Vector cost: 28
+  Scalar cost: 32
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: Basic block will be vectorized using SLP
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: optimized: basic block part vectorized using 16 byte vectors
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: Vectorizing SLP tree:
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: node 000001f7f914fad8 (max_nunits=2, refcnt=1) vector(2) long long unsigned int
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: op template: MEM[(struct _Vector_impl_data *)&results]._M_start = 0B;
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&results]._M_start = 0B;
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&results]._M_finish = 0B;
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: 	children 000001f7f914fb58
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: node (constant) 000001f7f914fb58 (max_nunits=1, refcnt=1) vector(2) long long unsigned int
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: 	{ 0B, 0B }
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: ------>vectorizing SLP node starting from: MEM[(struct _Vector_impl_data *)&results]._M_start = 0B;
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: vect_is_simple_use: operand 0B, type of def: constant
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: transform store. ncopies = 1
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: create vector_type-pointer variable to type: vector(2) long long unsigned int  vectorizing a pointer ref: MEM[(struct _Vector_impl_data *)&results]._M_start
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: created &MEM[(struct _Vector_impl_data *)&results]
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: add new stmt: MEM <vector(2) long long unsigned int> [(int * *)&results] = { 0, 0 };
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: vectorizing stmts using SLP.
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: note: ***** The result for vector mode V32QI would be the same
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:99:4: missed: splitting region at control altering definition _30 = std::basic_ostream<char>::_M_insert<double> (_19, _26);
+C:/mingw64/include/c++/14.2.0/ostream:673:18: missed: not vectorized: statement can throw an exception: std::__ostream_insert<char, std::char_traits<char> > (_19, ": ", 2);
+C:/mingw64/include/c++/14.2.0/ostream:229:25: missed: not vectorized: statement can throw an exception: _30 = std::basic_ostream<char>::_M_insert<double> (_19, _26);
+C:/mingw64/include/c++/14.2.0/ostream:229:25: note: ***** Analysis failed with vector mode VOID
+C:/mingw64/include/c++/14.2.0/ostream:229:25: missed: splitting region at dominance boundary bb25
+C:/mingw64/include/c++/14.2.0/ostream:673:18: missed: not vectorized: statement can throw an exception: std::__ostream_insert<char, std::char_traits<char> > (_30, " s\n", 3);
+main.cpp:26:21: note: ***** Analysis failed with vector mode VOID
+main.cpp:26:21: missed: splitting region at dominance boundary bb27
+main.cpp:26:21: note: ***** Analysis failed with vector mode VOID
+main.cpp:26:21: missed: splitting region at dominance boundary bb28
+main.cpp:26:21: note: ***** Analysis failed with vector mode VOID
+main.cpp:26:21: missed: splitting region at dominance boundary bb29
+main.cpp:26:21: note: ***** Analysis failed with vector mode VOID
+main.cpp:26:21: missed: splitting region at dominance boundary bb12
+main.cpp:26:21: note: ***** Analysis failed with vector mode VOID
+main.cpp:26:21: missed: splitting region at control altering definition _31 = std::basic_ostream<char>::_M_insert<double> (&cout, average_10);
+C:/mingw64/include/c++/14.2.0/ostream:673:18: missed: not vectorized: statement can throw an exception: std::__ostream_insert<char, std::char_traits<char> > (&cout, "\n--- PODSUMOWANIE ---\n", 22);
+C:/mingw64/include/c++/14.2.0/ostream:673:18: missed: not vectorized: statement can throw an exception: std::__ostream_insert<char, std::char_traits<char> > (&cout, "Srednia z symetria: ", 20);
+C:/mingw64/include/c++/14.2.0/ostream:229:25: missed: not vectorized: statement can throw an exception: _31 = std::basic_ostream<char>::_M_insert<double> (&cout, average_10);
+C:/mingw64/include/c++/14.2.0/ostream:229:25: note: ***** Analysis failed with vector mode VOID
+C:/mingw64/include/c++/14.2.0/ostream:229:25: missed: splitting region at dominance boundary bb15
+C:/mingw64/include/c++/14.2.0/ostream:229:25: note: ***** Analysis failed with vector mode VOID
+C:/mingw64/include/c++/14.2.0/ostream:229:25: missed: splitting region at dominance boundary bb26
+C:/mingw64/include/c++/14.2.0/ostream:673:18: missed: not vectorized: statement can throw an exception: std::__ostream_insert<char, std::char_traits<char> > (_31, " s\n", 3);
+C:/mingw64/include/c++/14.2.0/bits/new_allocator.h:172:26: missed: statement clobbers memory: operator delete (_33, _35);
+main.cpp:8:5: note: ***** Analysis failed with vector mode V4DI
+main.cpp:8:5: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+main.cpp:8:5: missed: splitting region at dominance boundary bb24
+main.cpp:8:5: note: ***** Analysis failed with vector mode VOID
+main.cpp:8:5: missed: splitting region at dominance boundary bb19
+main.cpp:8:5: note: ***** Analysis failed with vector mode VOID
+C:/mingw64/include/c++/14.2.0/bits/new_allocator.h:172:26: missed: statement clobbers memory: operator delete (_37, _39);
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:738:7: note: ***** Analysis failed with vector mode V4DI
+C:/mingw64/include/c++/14.2.0/bits/stl_vector.h:738:7: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+mandelbrot.cpp:118:40: missed: couldn't vectorize loop
+mandelbrot.cpp:118:40: missed: not vectorized: unsupported control flow in loop.
+mandelbrot.cpp:111:3: missed: couldn't vectorize loop
+mandelbrot.cpp:111:3: missed: not vectorized: unsupported control flow in loop.
+mandelbrot.cpp:112:35: missed: couldn't vectorize loop
+mandelbrot.cpp:112:35: missed: not vectorized: unsupported outerloop form.
+mandelbrot.cpp:64:21: missed: couldn't vectorize loop
+mandelbrot.cpp:38:30: missed: not vectorized: unsupported use in stmt.
+mandelbrot.cpp:109:9: note: vectorized 0 loops in function.
+mandelbrot.cpp:109:9: missed: statement clobbers memory: _18 = __builtin_GOMP_loop_nonmonotonic_dynamic_start (0, _16, 1, 1, &.istart0.15, &.iend0.16);
+mandelbrot.cpp:109:9: missed: statement clobbers memory: _23 = __builtin_GOMP_loop_nonmonotonic_dynamic_next (&.istart0.15, &.iend0.16);
+mandelbrot.cpp:109:9: missed: statement clobbers memory: __builtin_GOMP_loop_end_nowait ();
+mandelbrot.cpp:121:40: note: ***** Analysis failed with vector mode V4DF
+mandelbrot.cpp:121:40: note: ***** The result for vector mode V32QI would be the same
+mandelbrot.cpp:121:40: note: ***** Re-trying analysis with vector mode V16QI
+mandelbrot.cpp:121:40: note: ***** Analysis failed with vector mode V16QI
+mandelbrot.cpp:121:40: note: ***** Re-trying analysis with vector mode V8QI
+mandelbrot.cpp:121:40: note: ***** Analysis failed with vector mode V8QI
+mandelbrot.cpp:121:40: note: ***** Re-trying analysis with vector mode V4QI
+mandelbrot.cpp:121:40: note: ***** Analysis failed with vector mode V4QI
+mandelbrot.cpp:135:40: missed: couldn't vectorize loop
+mandelbrot.cpp:135:40: missed: not vectorized: unsupported control flow in loop.
+mandelbrot.cpp:131:5: missed: couldn't vectorize loop
+mandelbrot.cpp:131:5: missed: not vectorized: unsupported outerloop form.
+mandelbrot.cpp:64:21: missed: couldn't vectorize loop
+mandelbrot.cpp:38:30: missed: not vectorized: unsupported use in stmt.
+mandelbrot.cpp:129:9: note: vectorized 0 loops in function.
+mandelbrot.cpp:129:9: missed: statement clobbers memory: _16 = __builtin_GOMP_loop_nonmonotonic_dynamic_start (0, width_14, 1, 1, &.istart0.12, &.iend0.13);
+mandelbrot.cpp:129:9: missed: statement clobbers memory: _31 = __builtin_GOMP_loop_nonmonotonic_dynamic_next (&.istart0.12, &.iend0.13);
+mandelbrot.cpp:129:9: missed: statement clobbers memory: __builtin_GOMP_loop_end_nowait ();
+mandelbrot.cpp:135:31: note: ***** Analysis failed with vector mode V8SI
+mandelbrot.cpp:135:31: note: ***** The result for vector mode V32QI would be the same
+mandelbrot.cpp:135:31: note: ***** Re-trying analysis with vector mode V16QI
+mandelbrot.cpp:135:31: note: ***** Analysis failed with vector mode V16QI
+mandelbrot.cpp:135:31: note: ***** Re-trying analysis with vector mode V8QI
+mandelbrot.cpp:135:31: note: ***** Analysis failed with vector mode V8QI
+mandelbrot.cpp:135:31: note: ***** Re-trying analysis with vector mode V4QI
+mandelbrot.cpp:135:31: note: ***** Analysis failed with vector mode V4QI
+mandelbrot.cpp:12:71: note: ***** Analysis failed with vector mode VOID
+mandelbrot.cpp:28:19: note: ***** Analysis failed with vector mode VOID
+mandelbrot.cpp:42:1: note: ***** Analysis failed with vector mode V4DF
+mandelbrot.cpp:42:1: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DF
+mandelbrot.cpp:48:40: note: ***** Analysis failed with vector mode VOID
+mandelbrot.cpp:64:21: missed: couldn't vectorize loop
+mandelbrot.cpp:38:30: missed: not vectorized: unsupported use in stmt.
+mandelbrot.cpp:51:5: note: vectorized 0 loops in function.
+mandelbrot.cpp:96:27: note: ***** Analysis failed with vector mode V4DF
+mandelbrot.cpp:96:27: note: ***** The result for vector mode V32QI would be the same
+mandelbrot.cpp:96:27: note: ***** Re-trying analysis with vector mode V16QI
+mandelbrot.cpp:96:27: note: ***** Analysis failed with vector mode V16QI
+mandelbrot.cpp:96:27: note: ***** Re-trying analysis with vector mode V8QI
+mandelbrot.cpp:96:27: note: ***** Analysis failed with vector mode V8QI
+mandelbrot.cpp:96:27: note: ***** Re-trying analysis with vector mode V4QI
+mandelbrot.cpp:96:27: note: ***** Analysis failed with vector mode V4QI
+mandelbrot.cpp:96:27: note: ***** Analysis failed with vector mode V4DF
+mandelbrot.cpp:96:27: note: ***** The result for vector mode V32QI would be the same
+mandelbrot.cpp:96:27: note: ***** Re-trying analysis with vector mode V16QI
+mandelbrot.cpp:96:27: note: ***** Analysis failed with vector mode V16QI
+mandelbrot.cpp:96:27: note: ***** Re-trying analysis with vector mode V8QI
+mandelbrot.cpp:96:27: note: ***** Analysis failed with vector mode V8QI
+mandelbrot.cpp:96:27: note: ***** Re-trying analysis with vector mode V4QI
+mandelbrot.cpp:96:27: note: ***** Analysis failed with vector mode V4QI
+mandelbrot.cpp:99:6: note: vectorized 0 loops in function.
+mandelbrot.cpp:99:6: missed: statement clobbers memory: __builtin_GOMP_parallel (_Z23generate_mandelbrot_setiiiddddRSt6vectorIiSaIiEE._omp_fn.0, &.omp_data_o.9, 0, 0);
+mandelbrot.cpp:99:6: missed: statement clobbers memory: __builtin_GOMP_parallel (_Z23generate_mandelbrot_setiiiddddRSt6vectorIiSaIiEE._omp_fn.1, &.omp_data_o.11, 0, 0);
+mandelbrot.cpp:129:9: note: ***** Analysis succeeded with vector mode V4DF
+mandelbrot.cpp:129:9: note: SLPing BB part
+mandelbrot.cpp:109:9: note: Costing subgraph: 
+mandelbrot.cpp:109:9: note: node 000002704be0f0c8 (max_nunits=2, refcnt=1) vector(2) int
+mandelbrot.cpp:109:9: note: op template: .omp_data_o.9.width = width_15(D);
+mandelbrot.cpp:109:9: note: 	stmt 0 .omp_data_o.9.width = width_15(D);
+mandelbrot.cpp:109:9: note: 	stmt 1 .omp_data_o.9.height = height_13(D);
+mandelbrot.cpp:109:9: note: 	children 000002704be0f148
+mandelbrot.cpp:109:9: note: node (external) 000002704be0f148 (max_nunits=1, refcnt=1) vector(2) int
+mandelbrot.cpp:109:9: note: 	{ width_15(D), height_13(D) }
+mandelbrot.cpp:109:9: note: Cost model analysis: 
+mandelbrot.cpp:109:9: note: Cost model analysis for part in loop 0:
+  Vector cost: 32
+  Scalar cost: 32
+mandelbrot.cpp:109:9: note: Costing subgraph: 
+mandelbrot.cpp:109:9: note: node 000002704be0f1c8 (max_nunits=4, refcnt=1) vector(4) double
+mandelbrot.cpp:109:9: note: op template: .omp_data_o.9.x_min = x_min_9(D);
+mandelbrot.cpp:109:9: note: 	stmt 0 .omp_data_o.9.x_min = x_min_9(D);
+mandelbrot.cpp:109:9: note: 	stmt 1 .omp_data_o.9.x_max = x_max_7(D);
+mandelbrot.cpp:109:9: note: 	stmt 2 .omp_data_o.9.y_min = y_min_5(D);
+mandelbrot.cpp:109:9: note: 	stmt 3 .omp_data_o.9.y_max = y_max_3(D);
+mandelbrot.cpp:109:9: note: 	children 000002704be0f248
+mandelbrot.cpp:109:9: note: node (external) 000002704be0f248 (max_nunits=1, refcnt=1) vector(4) double
+mandelbrot.cpp:109:9: note: 	{ x_min_9(D), x_max_7(D), y_min_5(D), y_max_3(D) }
+mandelbrot.cpp:109:9: note: Cost model analysis: 
+mandelbrot.cpp:109:9: note: Cost model analysis for part in loop 0:
+  Vector cost: 36
+  Scalar cost: 64
+mandelbrot.cpp:129:9: note: Costing subgraph: 
+mandelbrot.cpp:129:9: note: node 000002704be0f2c8 (max_nunits=4, refcnt=1) vector(4) int
+mandelbrot.cpp:129:9: note: op template: .omp_data_o.11.width = width_15(D);
+mandelbrot.cpp:129:9: note: 	stmt 0 .omp_data_o.11.width = width_15(D);
+mandelbrot.cpp:129:9: note: 	stmt 1 .omp_data_o.11.height = height_13(D);
+mandelbrot.cpp:129:9: note: 	stmt 2 .omp_data_o.11.max_iterations = max_iterations_11(D);
+mandelbrot.cpp:129:9: note: 	stmt 3 .omp_data_o.11.pixel_y = pixel_y_21;
+mandelbrot.cpp:129:9: note: 	children 000002704be0f348
+mandelbrot.cpp:129:9: note: node (external) 000002704be0f348 (max_nunits=1, refcnt=1) vector(4) int
+mandelbrot.cpp:129:9: note: 	{ width_15(D), height_13(D), max_iterations_11(D), pixel_y_21 }
+mandelbrot.cpp:129:9: note: Cost model analysis: 
+mandelbrot.cpp:129:9: note: Cost model analysis for part in loop 0:
+  Vector cost: 52
+  Scalar cost: 64
+mandelbrot.cpp:129:9: note: Costing subgraph: 
+mandelbrot.cpp:129:9: note: node 000002704be0f3c8 (max_nunits=4, refcnt=1) vector(4) double
+mandelbrot.cpp:129:9: note: op template: .omp_data_o.11.x_min = x_min_9(D);
+mandelbrot.cpp:129:9: note: 	stmt 0 .omp_data_o.11.x_min = x_min_9(D);
+mandelbrot.cpp:129:9: note: 	stmt 1 .omp_data_o.11.x_max = x_max_7(D);
+mandelbrot.cpp:129:9: note: 	stmt 2 .omp_data_o.11.y_min = y_min_5(D);
+mandelbrot.cpp:129:9: note: 	stmt 3 .omp_data_o.11.y_max = y_max_3(D);
+mandelbrot.cpp:129:9: note: 	children 000002704be0f448
+mandelbrot.cpp:129:9: note: node (external) 000002704be0f448 (max_nunits=1, refcnt=1) vector(4) double
+mandelbrot.cpp:129:9: note: 	{ x_min_9(D), x_max_7(D), y_min_5(D), y_max_3(D) }
+mandelbrot.cpp:129:9: note: Cost model analysis: 
+mandelbrot.cpp:129:9: note: Cost model analysis for part in loop 0:
+  Vector cost: 36
+  Scalar cost: 64
+mandelbrot.cpp:129:9: note: Basic block will be vectorized using SLP
+mandelbrot.cpp:109:9: optimized: basic block part vectorized using 8 byte vectors
+mandelbrot.cpp:109:9: note: Vectorizing SLP tree:
+mandelbrot.cpp:109:9: note: node 000002704be0f0c8 (max_nunits=2, refcnt=1) vector(2) int
+mandelbrot.cpp:109:9: note: op template: .omp_data_o.9.width = width_15(D);
+mandelbrot.cpp:109:9: note: 	stmt 0 .omp_data_o.9.width = width_15(D);
+mandelbrot.cpp:109:9: note: 	stmt 1 .omp_data_o.9.height = height_13(D);
+mandelbrot.cpp:109:9: note: 	children 000002704be0f148
+mandelbrot.cpp:109:9: note: node (external) 000002704be0f148 (max_nunits=1, refcnt=1) vector(2) int
+mandelbrot.cpp:109:9: note: 	{ width_15(D), height_13(D) }
+mandelbrot.cpp:109:9: note: ------>vectorizing SLP node starting from: .omp_data_o.9.width = width_15(D);
+mandelbrot.cpp:109:9: note: vect_is_simple_use: operand height_13(D), type of def: external
+mandelbrot.cpp:109:9: note: transform store. ncopies = 1
+mandelbrot.cpp:109:9: note: create vector_type-pointer variable to type: vector(2) int  vectorizing a pointer ref: .omp_data_o.9.width
+mandelbrot.cpp:109:9: note: created &.omp_data_o.9.width
+mandelbrot.cpp:109:9: note: add new stmt: MEM <vector(2) int> [(int *)&.omp_data_o.9 + 40B] = _37;
+mandelbrot.cpp:109:9: note: vectorizing stmts using SLP.
+mandelbrot.cpp:109:9: optimized: basic block part vectorized using 32 byte vectors
+mandelbrot.cpp:109:9: note: Vectorizing SLP tree:
+mandelbrot.cpp:109:9: note: node 000002704be0f1c8 (max_nunits=4, refcnt=1) vector(4) double
+mandelbrot.cpp:109:9: note: op template: .omp_data_o.9.x_min = x_min_9(D);
+mandelbrot.cpp:109:9: note: 	stmt 0 .omp_data_o.9.x_min = x_min_9(D);
+mandelbrot.cpp:109:9: note: 	stmt 1 .omp_data_o.9.x_max = x_max_7(D);
+mandelbrot.cpp:109:9: note: 	stmt 2 .omp_data_o.9.y_min = y_min_5(D);
+mandelbrot.cpp:109:9: note: 	stmt 3 .omp_data_o.9.y_max = y_max_3(D);
+mandelbrot.cpp:109:9: note: 	children 000002704be0f248
+mandelbrot.cpp:109:9: note: node (external) 000002704be0f248 (max_nunits=1, refcnt=1) vector(4) double
+mandelbrot.cpp:109:9: note: 	{ x_min_9(D), x_max_7(D), y_min_5(D), y_max_3(D) }
+mandelbrot.cpp:109:9: note: ------>vectorizing SLP node starting from: .omp_data_o.9.x_min = x_min_9(D);
+mandelbrot.cpp:109:9: note: vect_is_simple_use: operand x_max_7(D), type of def: external
+mandelbrot.cpp:109:9: note: vect_is_simple_use: operand y_min_5(D), type of def: external
+mandelbrot.cpp:109:9: note: vect_is_simple_use: operand y_max_3(D), type of def: external
+mandelbrot.cpp:109:9: note: transform store. ncopies = 1
+mandelbrot.cpp:109:9: note: create vector_type-pointer variable to type: vector(4) double  vectorizing a pointer ref: .omp_data_o.9.x_min
+mandelbrot.cpp:109:9: note: created &.omp_data_o.9
+mandelbrot.cpp:109:9: note: add new stmt: MEM <vector(4) double> [(double *)&.omp_data_o.9] = _39;
+mandelbrot.cpp:109:9: note: vectorizing stmts using SLP.
+mandelbrot.cpp:129:9: optimized: basic block part vectorized using 16 byte vectors
+mandelbrot.cpp:129:9: note: Vectorizing SLP tree:
+mandelbrot.cpp:129:9: note: node 000002704be0f2c8 (max_nunits=4, refcnt=1) vector(4) int
+mandelbrot.cpp:129:9: note: op template: .omp_data_o.11.width = width_15(D);
+mandelbrot.cpp:129:9: note: 	stmt 0 .omp_data_o.11.width = width_15(D);
+mandelbrot.cpp:129:9: note: 	stmt 1 .omp_data_o.11.height = height_13(D);
+mandelbrot.cpp:129:9: note: 	stmt 2 .omp_data_o.11.max_iterations = max_iterations_11(D);
+mandelbrot.cpp:129:9: note: 	stmt 3 .omp_data_o.11.pixel_y = pixel_y_21;
+mandelbrot.cpp:129:9: note: 	children 000002704be0f348
+mandelbrot.cpp:129:9: note: node (external) 000002704be0f348 (max_nunits=1, refcnt=1) vector(4) int
+mandelbrot.cpp:129:9: note: 	{ width_15(D), height_13(D), max_iterations_11(D), pixel_y_21 }
+mandelbrot.cpp:129:9: note: ------>vectorizing SLP node starting from: .omp_data_o.11.width = width_15(D);
+mandelbrot.cpp:129:9: note: vect_is_simple_use: operand height_13(D), type of def: external
+mandelbrot.cpp:129:9: note: vect_is_simple_use: operand max_iterations_11(D), type of def: external
+mandelbrot.cpp:129:9: note: vect_is_simple_use: operand height_13(D) / 2, type of def: internal
+mandelbrot.cpp:129:9: note: transform store. ncopies = 1
+mandelbrot.cpp:129:9: note: create vector_type-pointer variable to type: vector(4) int  vectorizing a pointer ref: .omp_data_o.11.width
+mandelbrot.cpp:129:9: note: created &.omp_data_o.11.width
+mandelbrot.cpp:129:9: note: add new stmt: MEM <vector(4) int> [(int *)&.omp_data_o.11 + 40B] = _41;
+mandelbrot.cpp:129:9: note: vectorizing stmts using SLP.
+mandelbrot.cpp:129:9: optimized: basic block part vectorized using 32 byte vectors
+mandelbrot.cpp:129:9: note: Vectorizing SLP tree:
+mandelbrot.cpp:129:9: note: node 000002704be0f3c8 (max_nunits=4, refcnt=1) vector(4) double
+mandelbrot.cpp:129:9: note: op template: .omp_data_o.11.x_min = x_min_9(D);
+mandelbrot.cpp:129:9: note: 	stmt 0 .omp_data_o.11.x_min = x_min_9(D);
+mandelbrot.cpp:129:9: note: 	stmt 1 .omp_data_o.11.x_max = x_max_7(D);
+mandelbrot.cpp:129:9: note: 	stmt 2 .omp_data_o.11.y_min = y_min_5(D);
+mandelbrot.cpp:129:9: note: 	stmt 3 .omp_data_o.11.y_max = y_max_3(D);
+mandelbrot.cpp:129:9: note: 	children 000002704be0f448
+mandelbrot.cpp:129:9: note: node (external) 000002704be0f448 (max_nunits=1, refcnt=1) vector(4) double
+mandelbrot.cpp:129:9: note: 	{ x_min_9(D), x_max_7(D), y_min_5(D), y_max_3(D) }
+mandelbrot.cpp:129:9: note: ------>vectorizing SLP node starting from: .omp_data_o.11.x_min = x_min_9(D);
+mandelbrot.cpp:129:9: note: vect_is_simple_use: operand x_max_7(D), type of def: external
+mandelbrot.cpp:129:9: note: vect_is_simple_use: operand y_min_5(D), type of def: external
+mandelbrot.cpp:129:9: note: vect_is_simple_use: operand y_max_3(D), type of def: external
+mandelbrot.cpp:129:9: note: transform store. ncopies = 1
+mandelbrot.cpp:129:9: note: create vector_type-pointer variable to type: vector(4) double  vectorizing a pointer ref: .omp_data_o.11.x_min
+mandelbrot.cpp:129:9: note: created &.omp_data_o.11
+mandelbrot.cpp:129:9: note: add new stmt: MEM <vector(4) double> [(double *)&.omp_data_o.11] = _43;
+mandelbrot.cpp:129:9: note: vectorizing stmts using SLP.
+mandelbrot.cpp:129:9: note: ***** The result for vector mode V32QI would be the same

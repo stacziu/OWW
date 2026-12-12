@@ -1,2 +1,7 @@
 venv/
 .vscode/
+profile_scalar.cpp
+profile_scalar.exe
+profile_simd.cpp
+profile_simd.exe
+*.exe
